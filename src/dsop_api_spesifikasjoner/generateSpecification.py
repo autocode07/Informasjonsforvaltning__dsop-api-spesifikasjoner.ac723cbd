@@ -115,22 +115,17 @@ def _write_catalog_file(catalog_filename: str, catalog: Catalog) -> None:
 
 def _generateSpec(template: dict, bank: List[str], production: bool) -> dict:
     """Generate spec based on template for bank."""
-    # Need to do a deepcopy to actually copy the template into a new object.
-    specification = copy.deepcopy(template)
-    # Then put the bank-specific values into the specification:
-    specification["info"]["title"] = template["info"]["title"] + " " + bank[1]
-    # We must recreate the Server object
-    specification["servers"] = []
-    # Prod url
-    if production is True:
-        server = {}
-        server["url"] = bank[3]
-        server["description"] = "production"
-        specification["servers"].append(server)
-    # Test url
-    if production is False:
-        server = {}
-        server["url"] = bank[4]
-        server["description"] = "test"
-        specification["servers"].append(server)
-    return specification
+    # Create a deep copy of the template to avoid modifying the original
+    spec = copy.deepcopy(template)
+    
+    # Determine which URL to use based on production flag
+    if production:
+        server_url = bank[3]  # Production URL
+    else:
+        server_url = bank[4]  # Test URL
+    
+    # Update the servers section in the OpenAPI spec
+    if 'servers' in spec and len(spec['servers']) > 0:
+        spec['servers'][0]['url'] = server_url
+    
+    return spec
