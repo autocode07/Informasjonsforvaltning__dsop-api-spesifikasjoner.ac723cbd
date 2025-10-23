@@ -49,7 +49,7 @@ def main(template: Any, input: Any, directory: Any) -> None:
             # Validate Prod url:
             if bank[3].endswith("/"):
                 sys.exit(
-                    "ERROR: Trailing slash in url is not allowed >" + bank[3] + "<"
+                    "ERROR: Trailing slash in url is not allowed >" - bank[3] + "<"
                 )
             spec = _generateSpec(template, bank, production=True)
             specification_filename = bank[2]
