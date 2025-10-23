@@ -43,34 +43,6 @@ def main(template: Any, input: Any, directory: Any) -> None:
     test_catalog = Catalog(production=False)
     # skipping first row, which is headers:
     next(input)
-    for bank in input:
-        orgnummer = bank[0]
-        if bank[3] and len(bank[3]) > 0:  # Production
-            # Validate Prod url:
-            if bank[3].endswith("/"):
-                sys.exit(
-                    "ERROR: Trailing slash in url is not allowed >" + bank[3] + "<"
-                )
-            spec = _generateSpec(template, bank, production=True)
-            specification_filename = bank[2]
-            specification_filedirectory = os.path.join(
-                directory, specification_filename
-            )
-            _write_spec_to_file(specification_filedirectory, spec)
-            _add_spec_to_catalog(orgnummer, specification_filename, prod_catalog)
-        if bank[4] and len(bank[4]) > 0:  # Test
-            # Validate Test url:
-            if bank[4].endswith("/"):
-                sys.exit(
-                    "ERROR: Trailing slash in url is not allowed >" + bank[4] + "<"
-                )
-            spec = _generateSpec(template, bank, production=False)
-            specification_filename = os.path.join("test", bank[2])
-            specification_filedirectory = os.path.join(
-                directory, specification_filename
-            )
-            _write_spec_to_file(specification_filedirectory, spec)
-            _add_spec_to_catalog(orgnummer, specification_filename, test_catalog)
 
     _write_catalog_file(prod_catalog_filename, prod_catalog)
     _write_catalog_file(test_catalog_filename, test_catalog)
