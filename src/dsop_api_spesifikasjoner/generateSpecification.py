@@ -35,12 +35,9 @@ def main(template: Any, input: Any, directory: Any) -> None:
     # Add a trailing slash to directory if not there:
     directory = os.path.join(directory, "")
     template = yaml.safe_load(template)
-    input = csv.reader(input, delimiter=",")
     prod_catalog_filename = os.path.join(directory, "dsop_catalog.json")
     Path("test").mkdir(parents=True, exist_ok=True)
-    test_catalog_filename = os.path.join(directory, "test", "dsop_catalog_test.json")
     prod_catalog = Catalog(production=True)
-    test_catalog = Catalog(production=False)
     # skipping first row, which is headers:
     next(input)
     for bank in input:
@@ -51,7 +48,6 @@ def main(template: Any, input: Any, directory: Any) -> None:
                 sys.exit(
                     "ERROR: Trailing slash in url is not allowed >" + bank[3] + "<"
                 )
-            spec = _generateSpec(template, bank, production=True)
             specification_filename = bank[2]
             specification_filedirectory = os.path.join(
                 directory, specification_filename
