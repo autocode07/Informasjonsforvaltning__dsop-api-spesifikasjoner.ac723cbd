@@ -103,13 +103,14 @@ def _add_spec_to_catalog(
 
 
 def _write_catalog_file(catalog_filename: str, catalog: Catalog) -> None:
-    with open(catalog_filename, "w", encoding="utf-8") as catalogfile:
+    """TODO: Implement this function"""
+    with open(catalog_filename, "w", encoding="utf-8") as outfile:
         json.dump(
             catalog.__dict__,
-            catalogfile,
-            default=lambda o: o.__dict__,
+            outfile,
             ensure_ascii=False,
             indent=2,
+            default=lambda obj: obj.__dict__,
         )
 
 
