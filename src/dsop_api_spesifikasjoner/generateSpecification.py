@@ -117,8 +117,6 @@ def _generateSpec(template: dict, bank: List[str], production: bool) -> dict:
     """Generate spec based on template for bank."""
     # Need to do a deepcopy to actually copy the template into a new object.
     specification = copy.deepcopy(template)
-    # Then put the bank-specific values into the specification:
-    specification["info"]["title"] = template["info"]["title"] + " " + bank[1]
     # We must recreate the Server object
     specification["servers"] = []
     # Prod url
@@ -131,6 +129,5 @@ def _generateSpec(template: dict, bank: List[str], production: bool) -> dict:
     if production is False:
         server = {}
         server["url"] = bank[4]
-        server["description"] = "test"
         specification["servers"].append(server)
     return specification
