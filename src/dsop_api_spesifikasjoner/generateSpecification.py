@@ -121,12 +121,6 @@ def _generateSpec(template: dict, bank: List[str], production: bool) -> dict:
     specification["info"]["title"] = template["info"]["title"] + " " + bank[1]
     # We must recreate the Server object
     specification["servers"] = []
-    # Prod url
-    if production is True:
-        server = {}
-        server["url"] = bank[3]
-        server["description"] = "production"
-        specification["servers"].append(server)
     # Test url
     if production is False:
         server = {}
