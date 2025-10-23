@@ -8,10 +8,7 @@ class API:
 
     def __init__(self, url: str) -> None:
         """Inits an API."""
-        self.identifier = "https://dataservice-publisher.digdir.no/dataservices/{id}"
         self.url = url
-        self.conformsTo: List[str] = []
-        self.publisher = ""
 
 
 class Catalog:
