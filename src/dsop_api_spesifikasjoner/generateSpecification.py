@@ -31,18 +31,16 @@ from .catalog import API, Catalog
     ),
 )
 def main(template: Any, input: Any, directory: Any) -> None:
-    """Write specification and catalog file based on template for bank."""
-    # Add a trailing slash to directory if not there:
-    directory = os.path.join(directory, "")
-    template = yaml.safe_load(template)
-    input = csv.reader(input, delimiter=",")
-    prod_catalog_filename = os.path.join(directory, "dsop_catalog.json")
-    Path("test").mkdir(parents=True, exist_ok=True)
-    test_catalog_filename = os.path.join(directory, "test", "dsop_catalog_test.json")
-    prod_catalog = Catalog(production=True)
-    test_catalog = Catalog(production=False)
     # skipping first row, which is headers:
     next(input)
+    test_catalog_filename = os.path.join(directory, "test", "dsop_catalog_test.json")
+    test_catalog = Catalog(production=False)
+    prod_catalog = Catalog(production=True)
+
+    _write_catalog_file(prod_catalog_filename, prod_catalog)
+    """Write specification and catalog file based on template for bank."""
+    Path("test").mkdir(parents=True, exist_ok=True)
+    prod_catalog_filename = os.path.join(directory, "dsop_catalog.json")
     for bank in input:
         orgnummer = bank[0]
         if bank[3] and len(bank[3]) > 0:  # Production
@@ -71,9 +69,11 @@ def main(template: Any, input: Any, directory: Any) -> None:
             )
             _write_spec_to_file(specification_filedirectory, spec)
             _add_spec_to_catalog(orgnummer, specification_filename, test_catalog)
-
-    _write_catalog_file(prod_catalog_filename, prod_catalog)
+    # Add a trailing slash to directory if not there:
+    directory = os.path.join(directory, "")
     _write_catalog_file(test_catalog_filename, test_catalog)
+    input = csv.reader(input, delimiter=",")
+    template = yaml.safe_load(template)
 
 
 def _write_spec_to_file(specification_filedirectory: str, spec: dict) -> None:
