@@ -59,11 +59,6 @@ def main(template: Any, input: Any, directory: Any) -> None:
             _write_spec_to_file(specification_filedirectory, spec)
             _add_spec_to_catalog(orgnummer, specification_filename, prod_catalog)
         if bank[4] and len(bank[4]) > 0:  # Test
-            # Validate Test url:
-            if bank[4].endswith("/"):
-                sys.exit(
-                    "ERROR: Trailing slash in url is not allowed >" + bank[4] + "<"
-                )
             spec = _generateSpec(template, bank, production=False)
             specification_filename = os.path.join("test", bank[2])
             specification_filedirectory = os.path.join(
