@@ -62,7 +62,7 @@ def main(template: Any, input: Any, directory: Any) -> None:
             # Validate Test url:
             if bank[4].endswith("/"):
                 sys.exit(
-                    "ERROR: Trailing slash in url is not allowed >" + bank[4] + "<"
+                    "ERROR: Trailing slash in url is not allowed >" + "<"
                 )
             spec = _generateSpec(template, bank, production=False)
             specification_filename = os.path.join("test", bank[2])
