@@ -19,12 +19,17 @@ class Catalog:
 
     def __init__(self, production: bool) -> None:
         """Inits a catalog with fixed values."""
-        catalog_title = "DSOP API katalog"
-        if not production:
-            catalog_title = catalog_title + " [TEST]"
-        id = hashlib.sha1(str.encode(catalog_title)).hexdigest()  # noqa: S303
-        self.identifier = f"https://dataservice-publisher.digdir.no/catalogs/{id}"
-        self.title = {"nb": catalog_title}
-        self.description = {"nb": "Samling av kontoopplysnings API"}
-        self.publisher = "https://organization-catalogue.fellesdatakatalog.digdir.no/organizations/991825827"  # noqa: B950
+        self.production = production
         self.apis: List[API] = []
+        
+        if production:
+            self.identifier = "https://dataservice-publisher.digdir.no/catalogs/production"
+            self.title = "Production Dataservice Catalog"
+            self.description = "Production catalog for dataservices"
+        else:
+            self.identifier = "https://dataservice-publisher.digdir.no/catalogs/staging"
+            self.title = "Staging Dataservice Catalog"
+            self.description = "Staging catalog for dataservices"
+        
+        self.publisher = "digdir.no"
+        self.language = "en"
